@@ -12,7 +12,7 @@ def get_recreate_payload(id_):
 
 def recreate(data):
     resp = requests.post("http://media:9006/internal/media/upload_mediafile/", json=data)
-    assert resp.status_code == 200, f"Cleanup failed while trying to recreate {data}"
+    assert resp.status_code == 200, f"Cleanup failed while trying to recreate {data}: {resp.text}"
 
 def check_response(response, status_code):
     assert response.status_code == status_code
