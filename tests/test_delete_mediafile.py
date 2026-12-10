@@ -31,7 +31,7 @@ def test_good():
         "id": id,
     }
     response = requests.post(DELETE_URL, json=payload)
-    assert response.status_code == 200, str(response)
+    assert response.status_code == 200, response.text
     assert response.text == ""
     check_content_gone(id)
     recreate(data)
