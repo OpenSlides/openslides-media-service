@@ -72,13 +72,9 @@ class Database:
             try:
                 connection = self.get_connection()
                 with connection:
-                    insert_sql = (
-                        f"DELETE FROM media.mediafile_data WHERE id={file_id} RETURNING *"
-                    )
+                    insert_sql = f"DELETE FROM media.mediafile_data WHERE id={file_id} RETURNING *"
                     with connection.cursor() as cur:
-                        cur.execute(
-                            insert_sql
-                        )
+                        cur.execute(insert_sql)
                         row = cur.fetchone()
                 break
             except psycopg2.InterfaceError:
