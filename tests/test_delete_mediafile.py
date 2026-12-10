@@ -35,7 +35,7 @@ def test_good():
     assert response.status_code == 200, response.text
     assert response.text == ""
     check_content_gone(id)
-    recreate(data)
+    # recreate(data)
 
 
 def test_broken_source():
