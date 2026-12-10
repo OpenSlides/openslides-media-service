@@ -73,7 +73,7 @@ class Database:
                 connection = self.get_connection()
                 with connection:
                     insert_sql = (
-                        f"DELETE FROM media.mediafile_data WHERE id={file_id} RETURNING WITH (OLD as o) o.id"
+                        f"DELETE FROM media.mediafile_data WHERE id={file_id} RETURNING *"
                     )
                     with connection.cursor() as cur:
                         cur.execute(
