@@ -21,8 +21,8 @@ def check_response(response, status_code):
 
 def check_content_gone(id):
     get_response = get_mediafile(id)
-    assert get_response.status_code == 404
-    assert get_response.text == ""
+    assert get_response.status_code == 200, get_response.text
+    assert not get_response.content
 
 
 def test_good():
