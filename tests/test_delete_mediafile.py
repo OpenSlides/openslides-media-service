@@ -21,12 +21,13 @@ def check_response(response, status_code):
 
 def check_content_gone(id):
     get_response = get_mediafile(id)
-    assert get_response.status_code == 200
+    assert get_response.status_code == 404
+    assert get_response.text == ""
 
 
 def test_good():
     id = 2
-    # data = get_recreate_payload(id)
+    data = get_recreate_payload(id)
     payload = {
         "id": id,
     }
@@ -34,7 +35,7 @@ def test_good():
     assert response.status_code == 200, response.text
     assert response.text == ""
     check_content_gone(id)
-    # recreate(data)
+    recreate(data)
 
 
 def test_broken_source():
