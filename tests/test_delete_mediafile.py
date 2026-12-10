@@ -27,7 +27,9 @@ def check_content_gone(id):
 def test_good():
     id = 2
     data = get_recreate_payload(id)
-    payload = id
+    payload = {
+        "id": id,
+    }
     response = requests.post(DELETE_URL, json=payload)
     assert response.status_code == 200, response.text
     assert response.text == ""
