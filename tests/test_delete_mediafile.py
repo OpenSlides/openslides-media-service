@@ -8,7 +8,7 @@ def get_recreate_payload(id_):
     response = get_mediafile(id_)
     assert response.status_code == 200, "Setup failed"
     assert isinstance(unclean_mimetype:=response.headers.get("Content-Type"), str)
-    return {"id": id_, "content": response.content, "mimetype": unclean_mimetype.split(";")[0]}
+    return {"id": id_, "content": response.content.decode(), "mimetype": unclean_mimetype.split(";")[0]}
 
 def recreate(data):
     resp = requests.post("http://media:9006/internal/media/upload_mediafile/", json=data)
