@@ -73,12 +73,13 @@ class Database:
                 connection = self.get_connection()
                 with connection:
                     insert_sql = (
-                        f"DELETE FROM media.mediafile_data WHERE id = {file_id}"
+                        f"DELETE FROM media.mediafile_data WHERE id={file_id} RETURNING WITH OLD id"
                     )
                     with connection.cursor() as cur:
                         cur.execute(
                             insert_sql
                         )
+                        row = cur.fetchone()
                 break
             except psycopg2.InterfaceError:
                 if self.connection:
@@ -88,6 +89,8 @@ class Database:
             except psycopg2.Error as e:
                 self.logger.error(f"Error during deleting a mediafile: {repr(e)}")
                 raise ServerError(f"Database error {e.pgcode}: {e.pgerror}")
+        if row is None:
+            raise ServerError(f"Couldn't delete {file_id}: Not found.")
 
     def get_connection(self):
         if not self.connection:
