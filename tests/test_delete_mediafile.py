@@ -26,7 +26,7 @@ def check_content_gone(id):
 
 def test_good():
     id = 2
-    data = get_recreate_payload(id)
+    # data = get_recreate_payload(id)
     payload = {
         "id": id,
     }
@@ -34,7 +34,7 @@ def test_good():
     assert response.status_code == 200, response.text
     assert response.text == ""
     check_content_gone(id)
-    recreate(data)
+    # recreate(data)
 
 
 def test_broken_source():
