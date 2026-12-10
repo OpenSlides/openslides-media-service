@@ -4,6 +4,15 @@ from tests.base import get_mediafile, reset_db  # noqa
 
 DELETE_URL = "http://media:9006/internal/media/delete_mediafile/"
 
+def get_recreate_payload(id_):
+    response = get_mediafile(id_)
+    assert response.status_code == 200, "Setup failed"
+    assert isinstance(unclean_mimetype:=response.headers.get("Content-Type"), str)
+    return {"id": id_, "content": response.content, "mimetype": unclean_mimetype.split(";")[0]}
+
+def recreate(data):
+    resp = requests.post("http://media:9006/internal/media/upload_mediafile/", json=data)
+    assert resp.status_code == 200, f"Cleanup failed while trying to recreate {data}"
 
 def check_response(response, status_code):
     assert response.status_code == status_code
@@ -16,13 +25,16 @@ def check_content_gone(id):
 
 
 def test_good():
+    id = 2
+    data = get_recreate_payload(id)
     payload = {
-        "id": 2,
+        "id": id,
     }
     response = requests.post(DELETE_URL, json=payload)
     assert response.status_code == 200
     assert response.text == ""
-    check_content_gone(2)
+    check_content_gone(id)
+    recreate(data)
 
 
 def test_broken_source():
