@@ -119,7 +119,9 @@ def duplicate_mediafile():
 
 @app.route("/internal/media/delete_mediafile/", methods=["POST"])
 def delete_mediafile():
-    id_ = get_json_from_request()["id"]
+    dejson = get_json_from_request()
+    if not (id_ := dejson.get("id")):
+        raise BadRequestError("Cannot delete without id.")
     app.logger.debug(f"Delete request for id {id_}")
     database.delete_mediafile(id_)
     return "", 200
