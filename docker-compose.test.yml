@@ -27,6 +27,7 @@ services:
         image: openslides-media-dummy-autoupdate
         volumes:
             - ./tests/dummy_autoupdate:/app/dummy_autoupdate
+        stop_grace_period: 1s # otherwise shutdown can take 10 seconds; probable reason is that https connections are kept open
     tests:
         build:
             target: "tests"
