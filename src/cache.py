@@ -38,3 +38,9 @@ class LRUCache:
         self.cache.move_to_end(media_id)
         if len(self.cache) > self.capacity:
             self.cache.popitem(last=False)
+
+    def delete_media(self, media_id):
+        if media_id not in self.cache:
+            return -1
+        self.logger.info(f"Cache: Delete {media_id} from cache")
+        del self.cache[media_id]
