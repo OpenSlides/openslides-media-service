@@ -67,6 +67,29 @@ class Database:
                 self.logger.error(f"Error during inserting a mediafile: {repr(e)}")
                 raise ServerError(f"Database error {e.pgcode}: {e.pgerror}")
 
+    def delete_mediafile(self, file_id):
+        while True:
+            try:
+                connection = self.get_connection()
+                with connection:
+                    insert_sql = f"DELETE FROM media.mediafile_data WHERE id={file_id} RETURNING *"
+                    with connection.cursor() as cur:
+                        cur.execute(insert_sql)
+                        row = cur.fetchone()
+                break
+            except psycopg2.InterfaceError:
+                if self.connection:
+                    self.connection.close()
+                self.connection = None
+                self.logger.info("Database connection has been reset. Reconnect...")
+            except psycopg2.Error as e:
+                self.logger.error(f"Error during deleting a mediafile: {repr(e)}")
+                raise ServerError(f"Database error {e.pgcode}: {e.pgerror}")
+        if row is None:
+            raise ServerError(f"Couldn't delete {file_id}: Not found.")
+        if self.cache_mediafile.delete_media(file_id):
+            self.logger.error(f"Could not delete media {file_id} from cache.")
+
     def get_connection(self):
         if not self.connection:
             self.connection = self.create_connection()
