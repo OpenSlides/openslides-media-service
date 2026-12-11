@@ -9,7 +9,8 @@ UPLOAD_URL = "http://media:9006/internal/media/upload_mediafile/"
 
 
 def check_response(response, status_code):
-    assert "message" in response.json()
+    assert callable(getattr(response, "json")), response
+    assert "message" in response.json(), response
     assert response.status_code == status_code, response.json()["message"]
 
 
@@ -49,4 +50,4 @@ def test_broken_source():
 def test_empty():
     payload = {}
     response = requests.post(DELETE_URL, json=payload)
-    check_response(response, 500)
+    check_response(response, 400)
