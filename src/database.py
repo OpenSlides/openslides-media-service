@@ -87,7 +87,8 @@ class Database:
                 raise ServerError(f"Database error {e.pgcode}: {e.pgerror}")
         if row is None:
             raise ServerError(f"Couldn't delete {file_id}: Not found.")
-        self.cache_mediafile.delete_media(file_id)
+        if self.cache_mediafile.delete_media(file_id):
+            self.logger.error(f"Could not delete media {file_id} from cache.")
 
     def get_connection(self):
         if not self.connection:

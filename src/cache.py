@@ -41,6 +41,10 @@ class LRUCache:
 
     def delete_media(self, media_id):
         if media_id not in self.cache:
-            return -1
+            return True
         self.logger.info(f"Cache: Delete {media_id} from cache")
-        del self.cache[media_id]
+        try:
+            del self.cache[media_id]
+        except Exception:
+            return False
+        return True
