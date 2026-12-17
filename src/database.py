@@ -86,7 +86,7 @@ class Database:
                 self.logger.error(f"Error during deleting a mediafile: {repr(e)}")
                 raise ServerError(f"Database error {e.pgcode}: {e.pgerror}")
         if row is None:
-            raise ServerError(f"Couldn't delete {file_id}: Not found.")
+            raise ServerError(f"Couldn't delete file with id {file_id}: Not found.")
         if not self.cache_mediafile.delete_media(file_id):
             self.logger.error(f"Could not delete media {file_id} from cache.")
 

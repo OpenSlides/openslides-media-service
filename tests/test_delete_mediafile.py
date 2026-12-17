@@ -45,6 +45,10 @@ def test_broken_source():
     }
     response = requests.post(DELETE_URL, json=payload)
     check_response(response, 500)
+    assert (
+        response.json()["message"]
+        == "Media-Server: Couldn't delete file with id 4: Not found."
+    )
 
 
 def test_empty():
