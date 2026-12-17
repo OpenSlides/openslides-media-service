@@ -51,3 +51,4 @@ def test_empty():
     payload = {}
     response = requests.post(DELETE_URL, json=payload)
     check_response(response, 400)
+    assert response.json()["message"] == "Media-Server: Cannot delete without id."

@@ -40,6 +40,7 @@ class LRUCache:
             self.cache.popitem(last=False)
 
     def delete_media(self, media_id):
+        """Returns True if media didn't exist in cache or was deleted successfully."""
         if media_id not in self.cache:
             return True
         self.logger.info(f"Cache: Delete {media_id} from cache")
